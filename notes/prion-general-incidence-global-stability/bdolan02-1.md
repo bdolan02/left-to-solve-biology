@@ -498,6 +498,12 @@ $$
 $$
 There could be an earlier obstruction elsewhere in phase space. We have not identified the first loss with this fold.
 
+**Global attraction below the fold.** On this same line in Gabriel’s reduced autonomous ODE, we [prove global asymptotic stability](https://github.com/bdolan02/reduced-prion-stability/blob/14c5aff05a879f8a7cc71f07941fd6a4f9abfc99/first-loss/ATTRACTION.md) throughout $3/4000\le\gamma\le1/1250$, including $\gamma=1/1280$. A [local attracting region](https://github.com/bdolan02/reduced-prion-stability/blob/14c5aff05a879f8a7cc71f07941fd6a4f9abfc99/first-loss/TRAP.md) forces any nontrivial minimal set away from equilibrium to make a large excursion. At a maximum on such a set, the entire past must respect the same bound. An energy comparison and [validated integration](https://github.com/bdolan02/reduced-prion-stability/blob/14c5aff05a879f8a7cc71f07941fd6a4f9abfc99/first-loss/VERIFICATION.md) exclude all candidates, including nonperiodic ones. Therefore
+$$
+ \gamma_\ast\in (1/131328,3/4000)\ \cup\ (1/1250,\gamma_f].
+$$
+No monotonicity in $\gamma$ is assumed. A separate [local passage theorem](https://github.com/bdolan02/reduced-prion-stability/blob/14c5aff05a879f8a7cc71f07941fd6a4f9abfc99/first-loss/passage/PASSAGE.md) gives an exit within $130/\sqrt{6400(\gamma_f-\gamma)}$ returns from the specified neighborhood for every $0<\gamma<\gamma_f$. It allows later re-entry. These are computer-assisted written proofs by bdolan02 with OpenAI Codex (GPT-6), building on Taprooted’s coordinates. No new Lean certification, external peer review or leaderboard award is claimed.
+
 The [chart comparison](https://github.com/bdolan02/reduced-prion-stability/blob/d750b0317a883c956d8ae0bf24f4056f0b7e71f8/periodic-fold/ROW00.md) links the attracting branch at $1/640$ to our earlier tube through Taprooted’s example. [Numerical comparisons](https://github.com/bdolan02/reduced-prion-stability/blob/d750b0317a883c956d8ae0bf24f4056f0b7e71f8/periodic-fold/NUMERICS.md) credit 147as001’s section calculation. The [reproducible checks](https://github.com/bdolan02/reduced-prion-stability/blob/d750b0317a883c956d8ae0bf24f4056f0b7e71f8/periodic-fold/VERIFICATION.md) cover 174 connected parameter intervals, with a separate implementation for the fold and four regular orbits. This update is AI-assisted work by bdolan02 with OpenAI Codex (GPT-6) on the autonomous reduced ODE. It has no new Lean certification or external peer review.
 
 **Earlier bounds and method.**
