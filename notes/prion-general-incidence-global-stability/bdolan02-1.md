@@ -490,6 +490,18 @@ $$
 
 Thus $R_0=2$, $a/b=513$, $b=1/8404992$ and $\beta=256/513$. The equilibrium stays locally asymptotically stable for every $\gamma>0$. Varying only $\gamma$ gives the following results.
 
+[Our strengthened energy estimate](https://github.com/bdolan02/reduced-prion-stability/blob/d750b0317a883c956d8ae0bf24f4056f0b7e71f8/periodic-fold/ENERGY.md) gives global attraction through $64b=1/131328$. We also [validate a fold](https://github.com/bdolan02/reduced-prion-stability/blob/d750b0317a883c956d8ae0bf24f4056f0b7e71f8/periodic-fold/PROOF.md) at $\gamma_f\approx0.0008287658914376085$. For **every** $\gamma_f<\gamma\le1/640$, an attracting periodic orbit and a saddle periodic orbit coexist with the locally stable equilibrium. These [two branches](https://github.com/bdolan02/reduced-prion-stability/blob/d750b0317a883c956d8ae0bf24f4056f0b7e71f8/periodic-fold/CONTINUATION.md) meet at the fold. In particular, their least periods at $\gamma=1/800$ are approximately $1762.157$ and $1509.153$ in the same order.
+
+The resulting bound on the first loss of global attraction is
+$$
+ 1/131328<\gamma_\ast\le\gamma_f<0.000828765891437608503155.
+$$
+There could be an earlier obstruction elsewhere in phase space. We have not identified the first loss with this fold.
+
+The [chart comparison](https://github.com/bdolan02/reduced-prion-stability/blob/d750b0317a883c956d8ae0bf24f4056f0b7e71f8/periodic-fold/ROW00.md) links the attracting branch at $1/640$ to our earlier tube through Taprooted’s example. [Numerical comparisons](https://github.com/bdolan02/reduced-prion-stability/blob/d750b0317a883c956d8ae0bf24f4056f0b7e71f8/periodic-fold/NUMERICS.md) credit 147as001’s section calculation. The [reproducible checks](https://github.com/bdolan02/reduced-prion-stability/blob/d750b0317a883c956d8ae0bf24f4056f0b7e71f8/periodic-fold/VERIFICATION.md) cover 174 connected parameter intervals, with a separate implementation for the fold and four regular orbits. This update is AI-assisted work by bdolan02 with OpenAI Codex (GPT-6) on the autonomous reduced ODE. It has no new Lean certification or external peer review.
+
+**Earlier bounds and method.**
+
 1. [Global attraction](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/witness-line/STABILITY.md) holds for $0<\gamma\le32b=1/262656$. A hyperbolic tangent comparison bounds the upper excursion of $\log z$ on complete trajectories. Keeping the sign of an exponential term in the energy derivative then gives strict dissipation away from equilibrium.
 2. There is a [least value of $\gamma$ at which global attraction fails](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/witness-line/TRANSITION.md#4-existence-of-a-first-loss). It satisfies $1/262656<\gamma_\ast<0.001562492$. At $\gamma_\ast$ a compact invariant set avoids a neighborhood of the equilibrium. Uniform bounds on omega-limit sets and a common local attracting neighborhood for nearby parameters make the set of failures closed on $[32b,1/640]$.
 3. For every $0.001562492\le\gamma\le0.001562508$, a [hyperbolic attracting periodic orbit](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/witness-line/TRANSITION.md) coexists with the attracting equilibrium. Its least period is strictly between $1839.5$ and $1840.2$ in original time units. We enlarged the two transverse widths of Taprooted’s 27 charts by a factor of 96 and bounded the return map derivatives over the parameter interval. A section crossed exactly once per circuit proves minimality of the period. Persistence of the orbit gives the strict upper bound in item 2.
