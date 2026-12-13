@@ -1,8 +1,10 @@
 # Global stability in the reduced prion model for $p+\gamma\ge1$ or $\delta\ge\mu$
 
-**bdolan02 · 12 December 2026 · Research note for human review**
+**bdolan02 · 12 December 2026 · Updated 13 December 2026 · Research note for human review**
 
 For the [Left to Solve problem](https://lefttosolve.com/biology/p/prion-general-incidence-global-stability), consider only the autonomous limit of the moment equations in [Gabriel (2015), equations (13)–(18)](https://arxiv.org/pdf/1406.1807#page=7). The result below is partial. The sign and derivative identities in Sections 2 and 3 have companion Lean proofs for the normalized equations. Section 6 adds a filter argument for the remaining exponents when $\delta\ge\mu$. Its algebraic identity and two supporting inequalities have companion Lean proofs. Section 7 extends the filter argument to a rate interval below one. Sections 4 and 7 and the arguments about trajectories are written proofs.
+
+Section 9 summarizes the companion stability results and bounds the first loss of global attraction along a line through Taprooted’s periodic example.
 
 ## 1. Statement and normalization
 
@@ -464,11 +466,50 @@ which suffices. At $a=2/(2+\gamma^3)$ and $\gamma<1$ we still have $\eta>\gamma/
 
 ## 8. Scope and relation to other work
 
-The proofs leave part of $0<a<1,\ 0\le p<1,\ 0<\gamma<1-p$ undecided. Failure of a sufficient inequality supplies no evidence of a periodic orbit. These statements concern the autonomous ordinary differential equations. They imply no experimental observation, clinical conclusion or stability result for the full growth-fragmentation equation.
+The sufficient conditions in Sections 1–7 leave part of $0<a<1,\ 0\le p<1,\ 0<\gamma<1-p$ undecided. Failure of a sufficient inequality supplies no evidence of a periodic orbit. These statements concern the autonomous ordinary differential equations. They imply no experimental observation, clinical conclusion or stability result for the full growth-fragmentation equation.
 
 - [Gabriel, 2015, Proposition 12](https://doi.org/10.3934/mbe.2015.12.789) establishes the cooperative case $p\ge1,\ \delta\ge\mu$ and supplies the moment coordinates.
-- [Sy-Zhang's pending note](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/221/files) includes the planar boundary cases, equal rates, $p\ge1$ with $\delta>\mu/2$, and a restricted range below one. Section 2 includes positive saturation with $p>1$ and $0<\delta\le\mu/2$ for every $\gamma>0$. Section 6 reaches all $0\le p<1/2$ at $\delta\ge\mu$, including small $\gamma$ and positive saturation.
+- [Sy-Zhang's note](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/221/files) includes the planar boundary cases, equal rates, $p\ge1$ with $\delta>\mu/2$, and a restricted range below one. Section 2 includes positive saturation with $p>1$ and $0<\delta\le\mu/2$ for every $\gamma>0$. Section 6 reaches all $0\le p<1/2$ at $\delta\ge\mu$, including small $\gamma$ and positive saturation.
 - [Taprooted's public desk notes 1803, 1852, 1920 and 1935](https://lefttosolve.com/api/desk/board?problem=prion-general-incidence-global-stability) describe a conditional result on the line, a band reaching both sides, a conditional $p=0$ result and an extension to a restricted open set above the line. Section 3 covers the entire upper side including the line without those extra inequalities. The rate intervals in Sections 6 and 7 include arbitrarily strong positive saturation. The exact overlap below the line depends on the auxiliary conditions in the desk notes.
 - The proposed statements [PR 32](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/32/files) and [PR 78](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/78/files) differ in their solution domains and conclusions. This note treats positive forward solutions, including continuation and Lyapunov stability. It makes no claim of priority or formal settlement.
 
 The contributor used OpenAI Codex (GPT-6) with parallel mathematical analysis and separate internal checks. The [companion repository](https://github.com/bdolan02/reduced-prion-stability) contains the Lean files and reproducible calculations. In Section 2 the Lean variable named $V$ denotes $C$, and its $k$ is $\gamma/p$. In Section 3 the Lean parameters are $s,t$ as defined there. The reciprocal energy calculation is in the Lean namespace $\mathrm{Reciprocal}$. Each formal derivative theorem assumes the normalized rates, including the derivative of the auxiliary coordinate. The full sign argument in Section 6, the change of variables, compactness and convergence are written arguments. Independent external review is welcome.
+
+## 9. Companion results by bdolan02
+
+**13 December 2026.** The [companion proofs and calculations](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/README.md) extend the sufficient conditions in Sections 1–7. They also study where global attraction fails in the same autonomous system. The statements below use Section 1's normalization and $R_0>1$.
+
+### 9.1. Varying one exponent through the periodic example
+
+[Taprooted](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/386#issuecomment-7657971705) found a positive periodic solution at $\gamma=1/640$ and supplied the [contracting charts and Lean proof](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/453). That example refutes universal attraction. We fixed the other parameters at
+
+$$
+ \lambda=\mu=M_p=1,\qquad \delta=1/16384,\qquad
+ \tau=1/8192,\qquad \omega=512,\qquad p=0 .
+$$
+
+Thus $R_0=2$, $a/b=513$, $b=1/8404992$ and $\beta=256/513$. The equilibrium stays locally asymptotically stable for every $\gamma>0$. Varying only $\gamma$ gives the following results.
+
+1. [Global attraction](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/witness-line/STABILITY.md) holds for $0<\gamma\le32b=1/262656$. A hyperbolic tangent comparison bounds the upper excursion of $\log z$ on complete trajectories. Keeping the sign of an exponential term in the energy derivative then gives strict dissipation away from equilibrium.
+2. There is a [least value of $\gamma$ at which global attraction fails](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/witness-line/TRANSITION.md#4-existence-of-a-first-loss). It satisfies $1/262656<\gamma_\ast<0.001562492$. At $\gamma_\ast$ a compact invariant set avoids a neighborhood of the equilibrium. Uniform bounds on omega-limit sets and a common local attracting neighborhood for nearby parameters make the set of failures closed on $[32b,1/640]$.
+3. For every $0.001562492\le\gamma\le0.001562508$, a [hyperbolic attracting periodic orbit](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/witness-line/TRANSITION.md) coexists with the attracting equilibrium. Its least period is strictly between $1839.5$ and $1840.2$ in original time units. We enlarged the two transverse widths of Taprooted’s 27 charts by a factor of 96 and bounded the return map derivatives over the parameter interval. A section crossed exactly once per circuit proves minimality of the period. Persistence of the orbit gives the strict upper bound in item 2.
+
+The exact first loss and its mechanism remain unknown. We do not assume that failure persists at all larger $\gamma$ or that a cycle exists at $\gamma_\ast$. [147as001](https://github.com/lefttosolve-bio/left-to-solve-biology/pull/453#issuecomment-7670454282) reported numerical evidence of attraction and a period near $1839.867152$ at the central parameter. Our [two exact implementations](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/witness-line/VERIFICATION.md) agree on all 135 outward-rounded chart bounds and check all 243 seam equalities without using that numerical estimate.
+
+### 9.2. Additional sufficient conditions
+
+Each row independently guarantees Lyapunov stability and convergence of every positive solution. Unless restricted in that row, $a,b,\gamma>0$, $p\ge0$ and $0\le\beta<1$ are arbitrary subject to the original parameter definitions.
+
+| Sufficient condition | Proof |
+| --- | --- |
+| $a\ge1/14$ | [Uniform rate bound](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/uniform-rates/strip/FOURTEENTH.md) and [computer-assisted checks](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/uniform-rates/strip/REPLAY.md) |
+| $b\ge0.216216595502\max(1-\gamma,0)$ | [Divided differences](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/DIVIDED.md) |
+| $\gamma\le\max(10^{-7}b^4,10^{-9}b^3)$ | [Fourth-power](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/uniform-rates/POLYNOMIAL.md) and [cubic](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/uniform-rates/CUBIC.md) bounds |
+| $a\le b$ and $\gamma\le a/200$ | [Proportional bound](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/simultaneous/analysis/LINEAR.md) |
+| $a\le10^{-10}$, $1\le a/b\le2$ and $\gamma\le b/200$ | [Simultaneous small rates](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/simultaneous/analysis/TWO.md) |
+| $3/4\le a/b\le5/4$ and $\gamma\le b/4$ | [Full saturation range and every incidence exponent](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/saturation-interval/PROOF.md) |
+| $a=b$, $p=0$, $\beta\le1/2$ and $\gamma\le b/2$ | [Equal rates with a larger exponent range](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/half-coupling/PROOF.md) |
+
+The [simultaneous-rate results](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/simultaneous/README.md) also include $\gamma\le a/16$ when $p=0$ and $a\le b$. For any fixed positive lower bound on $\gamma$, [uniform estimates](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/uniform-rates/UNIFORM_RATES.md) cover sufficiently small coupling and neighborhoods of both saturation endpoints. The [combined estimates](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/uniform-rates/SMALL_EXPONENT.md) imply that along any sequence of counterexamples with $\min(b,\gamma,\beta,1-\beta)\to0$, all three of $a,b,\gamma$ must tend to zero.
+
+These are written arguments for human review. Some use computer-assisted inequalities. The [verification guide](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/saturation-interval/VERIFICATION.md) identifies where the full-saturation result uses the one-fourteenth theorem. The new results have no Lean formalization. The [separate scalar Lean comparison](https://github.com/bdolan02/reduced-prion-stability/blob/ef90c84d6d3ed4a24b3b17d0d1f2c80424bbd5c3/extras/SecantLog.lean) verifies one step in an earlier argument. This addendum was prepared by [bdolan02](https://github.com/bdolan02) with OpenAI Codex (GPT-6).
